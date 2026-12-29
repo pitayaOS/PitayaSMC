@@ -13,7 +13,7 @@ It is a kernel extension. It measures nothing itself: it reads what the board's 
 | `TC0F`, `TCMb` | the processor's temperature, in degrees Celsius |
 | `F0Ac` | the fan's speed, in turns a minute |
 | `FNum` | how many fans there are |
-| `DICT` | 1 asks for a quiet fan, 0 no longer. The fan's driver decides what comes of it. This is the one key that can be written, by root and by programs of Apple's that may. RP1Fan does not take this wish: with it the value is not known, and a write is refused |
+| `DICT` | 1 asks for a quiet fan, 0 no longer. The fan's driver decides what comes of it. This is the one key that can be written, by root and by programs of Apple's that may. RP1Fan 1.9.0 or newer takes this wish and turns the fan down to its lowest curve; cooling comes first. With a driver that does not take it, the value is not known and a write is refused |
 | `#KEY` | how many keys there are |
 
 There is nothing about power, a battery or a charger. With an uninterruptible power supply that macOS knows, macOS plays its charging sound when the mains come back.
