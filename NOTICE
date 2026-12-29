@@ -1,0 +1,7 @@
+PitayaSMC
+Copyright 2026 Alex Garcia
+
+PitayaSMC/AppleSMC.hpp describes the interface of Apple's AppleSMC class: the
+order of its functions, their arguments and its size. They were read from the
+symbols and tables of macOS's own programs. The file contains no code of
+Apple's; the names of the fields inside its structures are our own.
