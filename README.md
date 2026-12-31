@@ -20,7 +20,7 @@ There is nothing about power, a battery or a charger. With an uninterruptible po
 
 ## What you need
 
-- a Raspberry Pi 5 that starts macOS 26.5 or 26.7.5, with [planckBoot](https://github.com/pitayaOS/planckBoot) and [XNU for the Raspberry Pi 5](https://github.com/pitayaOS/xnu)
+- a Raspberry Pi 5 that starts macOS 26.5, 26.7.5 or 27.3.1, with [planckBoot](https://github.com/pitayaOS/planckBoot) and [XNU for the Raspberry Pi 5](https://github.com/pitayaOS/xnu)
 - a driver that publishes readings, such as RP1Fan 1.8.3 or newer of [RP1](https://github.com/pitayaOS/RP1). Any driver can: it sets the property `PitayaSensors` to true, and `Temperature`, `FanRPM`, `FanCount` and `FanFaultCode` as [Readings.hpp](PitayaSMC/Readings.hpp) describes them
 - a kernel collection with PitayaSMC and Apple's AppleSMC extension in it. It must not have Apple's AppleSmartBatteryManager or KextAudit in it: both start on PitayaSMC as on a Mac's own chip
 

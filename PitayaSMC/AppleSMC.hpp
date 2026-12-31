@@ -5,7 +5,8 @@
 //  Copyright 2026 Alex Garcia
 //  SPDX-License-Identifier: Apache-2.0
 //
-//  What a class below Apple's AppleSMC (com.apple.driver.AppleSMC 3.1.9, arm64e, macOS 26.5 and 26.7.5) has to know of it: the order of its virtual functions, their arguments, and its size.
+//  What a class below Apple's AppleSMC (com.apple.driver.AppleSMC 3.1.9, arm64e, macOS 26.5, 26.7.5 and 27.3.1) has to know of it: the order of its virtual functions, their arguments, and its size.
+//  An object of Apple's has 0x5F0 bytes in macOS 26 and 0x600 in 27. The larger one is kept free for both: Apple's part begins at the same place, and macOS 26 leaves the last 16 bytes alone.
 //  These are facts, read from its symbols and its table; there is no code of Apple's here. The names of the fields inside the structures are our own, as only their places count. The order and the exact types of the arguments matter: each place in the table is signed with a number made of
 //  both. Tools/check-slots.py compares all places with Apple's program and has to run at each build.
 //  A function marked "= 0" although Apple has one has a body that is not exported, so the class has to bring its own.
@@ -63,7 +64,7 @@ public:
 class AppleSMC : public AppleSMCFamily {
     OSDeclareAbstractStructors(AppleSMC)
 protected:
-    UInt8 theirs2[0x5F0 - 0xC0];
+    UInt8 theirs2[0x600 - 0xC0]; // the largest of all
 public:
     bool init(OSDictionary *) override; bool start(IOService *) override; void stop(IOService *) override;
     IOWorkLoop *getWorkLoop() const override = 0; IOReturn callPlatformFunction(const OSSymbol *, bool, void *, void *, void *, void *) override;
@@ -79,4 +80,4 @@ public:
     virtual int _initKeyEndpoint() = 0;
     virtual int smcInitKeyInterface() = 0;                                                                 // 310
 };
-static_assert(sizeof(IOService) == 0x88 && sizeof(AppleSMCFamily) == 0xC0 && sizeof(AppleSMC) == 0x5F0);
+static_assert(sizeof(IOService) == 0x88 && sizeof(AppleSMCFamily) == 0xC0 && sizeof(AppleSMC) == 0x600);

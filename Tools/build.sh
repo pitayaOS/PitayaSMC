@@ -12,7 +12,7 @@ log="build/${1:-build}.log"; r=0
 "${queue[@]}" xcodebuild -project PitayaSMC.xcodeproj -scheme "$scheme" -derivedDataPath build/xcode "${what[@]}" > "$log" 2>&1 || r=$?
 grep -E '(error|warning): |^error|(BUILD|TEST) (SUCC|FAIL)|instructions, none|^Test Case.*failed|Executed ' "$log" | sort -u | cut -c1-300
 [ $r = 0 ] && [ "$scheme" = PitayaSMC ] || exit $r
-kits=(26.5_25F71 26.7.5_25G450); compared=0
+kits=(26.5_25F71 26.7.5_25G450 27.3.1_26C91); compared=0
 for kit in "${kits[@]}"; do
     apple="/Library/Developer/KDKs/KDK_$kit.kdk/System/Library/Extensions/AppleSMC.kext/Contents/MacOS/AppleSMC"
     [ -f "$apple" ] || { echo "warning: no Kernel Debug Kit for $kit: not compared with it"; continue; }
